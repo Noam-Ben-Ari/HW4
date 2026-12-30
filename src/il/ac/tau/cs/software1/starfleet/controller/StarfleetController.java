@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
+import java.util.Collection;
+import java.util.List;
+
 import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
 import il.ac.tau.cs.software1.starfleet.view.*;
@@ -20,28 +23,46 @@ public class StarfleetController {
 		this.fleet = fleet;
 		this.view = view;
 
-		// TODO (Question 13): add a listener to the fleet, and show the fleet in the view
+		fleet.addListener(() -> refresh());
 
-		// TODO (Question 14): set the three callbacks of the view
+		view.setCommissionCallback((ship) -> commission(ship));
+		view.setDecommissionCallback((ship) -> decommission(ship));
+		view.setReportCallback(() -> report());
+
+		refresh();
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
 	public void refresh() {
-		// TODO (Question 13): implement
+		List<Spaceship> fleetShips = fleet.getShips();
+		view.showShips(fleetShips);
+		view.showStatus("Ships: " + fleetShips.size() + 
+			" | Crew members: " + StarfleetManager.getTotalNumberOfFleetCrewMembers(fleetShips) + 
+			" | Annual maintenance cost: " + StarfleetManager.getTotalMaintenanceCost(fleetShips));
 	}
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if (form.name == null) {
+			view.showError("A ship must have a name");
+			return;
+		}
+		if (!fleet.add(ShipFactory.create(form))) {
+			view.showError("The fleet already has a ship named " + form.name);
+		}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if (ship == null) {
+			view.showError("No ship is selected");
+			return;
+		}
+		fleet.remove(ship);
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		view.showReport(StarfleetReport.create(fleet.getShips()));
 	}
 }

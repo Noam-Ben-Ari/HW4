@@ -6,7 +6,6 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 import il.ac.tau.cs.software1.starfleet.model.Spaceship;
-import il.ac.tau.cs.software1.starfleet.model.myAbstractSpaceship;
 
 /*
  * The table model of the table of ships: it tells the table (a JTable) what to show in every
