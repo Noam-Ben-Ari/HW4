@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Set;
 
 import java.util.Comparator;
+import java.util.Collections;
 
 
 public class StarfleetManager {
@@ -33,8 +34,8 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
+		Collections.sort((List<Spaceship>) fleet, new ComparatorByFirePowerAndCommissionYear());
 		return fleet.stream()
-			.sorted(new ComparatorByFirePowerAndCommissionYear())
 			.map(Spaceship::toString)
 			.toList();
 	}

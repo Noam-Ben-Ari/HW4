@@ -27,7 +27,7 @@ public abstract class myAbstractCrewMember implements CrewMember{
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null) return false;
+        if (obj == null || !(obj instanceof myAbstractCrewMember)) return false;
 
         myAbstractCrewMember other = (myAbstractCrewMember) obj;
 
