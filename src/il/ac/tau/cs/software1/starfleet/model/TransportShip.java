@@ -11,19 +11,24 @@ import java.util.Set;
  */
 public class TransportShip extends myAbstractSpaceship {
 
-	private final int baseCost = 3000;
+	private static final int BASE_COST = 3000;
+	private static final int ENGINE_COST = 0;
+	private static final int CARGO_COST_PER_MEGATON = 5;
+	private static final int PASSENGER_COST = 3;
 	private final int cargoCapacity;
 	private final int passengerCapacity;
 
 	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
-		super(name, commissionYear, maximalSpeed, crewMembers);
+		super(name, commissionYear, maximalSpeed, crewMembers, BASE_COST, ENGINE_COST);
 		this.cargoCapacity = cargoCapacity;
 		this.passengerCapacity = passengerCapacity;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return baseCost + (cargoCapacity * 5) + (passengerCapacity * 3);
+		return super.getAnnualMaintenanceCost()
+			+ cargoCapacity * CARGO_COST_PER_MEGATON
+			+ passengerCapacity * PASSENGER_COST;
 	}
 
 	// How much cargo the ship can carry, in megatons
@@ -36,6 +41,10 @@ public class TransportShip extends myAbstractSpaceship {
 		return passengerCapacity;
 	}
 
-	// TODO (Question 3): ships also need toString, equals and hashCode.
-	// Decide in which classes they should be written.
+	@Override
+	public String toString() {
+		return super.toString() +
+			"\n\tCargoCapacity=" + getCargoCapacity() +
+			"\n\tPassengerCapacity=" + getPassengerCapacity();
+	}
 }

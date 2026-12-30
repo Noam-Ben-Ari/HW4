@@ -12,28 +12,33 @@ import java.util.Set;
  */
 public class Bomber extends myAbstractBattleship {
 
-	private final List<Weapon> weapons;
 	private final int numberOfTechnicians;
-	private final int baseCost = 5000;
-	private final int discountPerTechnician = 10;
+	private static final int BASE_COST = 5000;
+	private static final int ENGINE_COST = 0;
+	private static final int COST_PER_CREW_MEMBER = 0;
+	private static final int DISCOUNT_DENOMINATOR = 10;
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
-		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
-		this.weapons = weapons;
+		super(name, commissionYear, maximalSpeed, crewMembers,
+			BASE_COST, ENGINE_COST, COST_PER_CREW_MEMBER, weapons);
 		this.numberOfTechnicians = numberOfTechnicians;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		int totalWeaponCost = 0;
-		for (Weapon weapon : getWeapon()) {	
-			totalWeaponCost += weapon.getAnnualMaintenanceCost();
-		}
-		return baseCost + (int) (totalWeaponCost * (10 - numberOfTechnicians) / discountPerTechnician);
+		return BASE_COST
+			+ getWeaponCost() * (DISCOUNT_DENOMINATOR - numberOfTechnicians)
+				/ DISCOUNT_DENOMINATOR;
 	}
 
 	// The number of technicians on the ship (between 0 and 5)
 	public int getNumberOfTechnicians() {
 		return numberOfTechnicians;
+	}
+
+	@Override
+	public String toString() {
+		return super.toString() +
+			"\n\tNumberOfTechnicians=" + getNumberOfTechnicians();
 	}
 }

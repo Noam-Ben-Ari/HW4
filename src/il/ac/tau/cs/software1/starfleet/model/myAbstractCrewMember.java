@@ -25,11 +25,13 @@ public abstract class myAbstractCrewMember implements CrewMember{
     }
 
     @Override
-    public boolean equals(Object other) {
-        if (other == null || other.getClass() != this.getClass()) {
-            return false;
-        }
-        return name.equals(((myAbstractCrewMember) other).getName());
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        myAbstractCrewMember other = (myAbstractCrewMember) obj;
+
+        return name.equals(other.name);
     }
 
     @Override

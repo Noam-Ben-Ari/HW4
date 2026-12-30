@@ -9,12 +9,16 @@ public abstract class myAbstractSpaceship implements Spaceship{
     private final float maximalSpeed;
     private final int firePower = 10;
     private final Set<? extends CrewMember> crewMembers;
+    private final int baseCost;
+    private final int engineCost;
 
-    public myAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers) {
+    public myAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int baseCost, int engineCost) {
         this.name = name;
         this.commissionYear = commissionYear;
         this.maximalSpeed = maximalSpeed;
         this.crewMembers = crewMembers;
+        this.baseCost = baseCost;
+        this.engineCost = engineCost;
     }
 
     public String getName() {
@@ -38,7 +42,7 @@ public abstract class myAbstractSpaceship implements Spaceship{
     }
 
     public int getAnnualMaintenanceCost() {
-        return 0; // Default implementation, can be overridden by subclasses
+        return baseCost + (int) (engineCost * getMaximalSpeed());
     }
 
     @Override
@@ -59,10 +63,11 @@ public abstract class myAbstractSpaceship implements Spaceship{
     @Override
     public String toString() {
         return getClass().getSimpleName() +
-            "\n\tName='" + name + '\'' +
-            "\n\tCommissionYear=" + commissionYear +
-            "\n\tMaximalSpeed=" + maximalSpeed +
-            "\n\tFirePower=" + firePower +
-            "\n\tCrewMembers=" + crewMembers.size();
+            "\n\tName=" + getName() +
+            "\n\tCommissionYear=" + getCommissionYear() +
+            "\n\tMaximalSpeed=" + getMaximalSpeed() +
+            "\n\tFirePower=" + getFirePower() +
+            "\n\tCrewMembers=" + getCrewMembers().size() + 
+            "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
     }
 }

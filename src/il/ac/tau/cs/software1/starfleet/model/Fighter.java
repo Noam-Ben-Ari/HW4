@@ -12,19 +12,13 @@ import java.util.Set;
  */
 public class Fighter extends myAbstractBattleship {
 
-	private final int baseCost = 2500;
+	private static final int BASE_COST = 2500;
+	private static final int ENGINE_COST = 1000;
+	private static final int COST_PER_CREW_MEMBER = 0;
 
 	// You may change the type of the parameter crewMembers to Set<? extends CrewMember>
 	public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
-		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
-	}
-
-	@Override
-	public int getAnnualMaintenanceCost() {
-		int totalWeaponCost = 0;
-		for (Weapon weapon : getWeapon()) {
-			totalWeaponCost += weapon.getAnnualMaintenanceCost();
-		}
-		return baseCost + totalWeaponCost + (int) Math.floor(1000 * getMaximalSpeed());
+		super(name, commissionYear, maximalSpeed, crewMembers,
+			BASE_COST, ENGINE_COST, COST_PER_CREW_MEMBER, weapons);
 	}
 }
