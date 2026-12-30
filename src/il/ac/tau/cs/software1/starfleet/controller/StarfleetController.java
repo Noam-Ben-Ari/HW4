@@ -1,6 +1,5 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
-import java.util.Collection;
 import java.util.List;
 
 import il.ac.tau.cs.software1.starfleet.StarfleetReport;
