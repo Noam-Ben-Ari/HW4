@@ -6,8 +6,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import java.util.Comparator;
+
 
 public class StarfleetManager {
+
+	// Comparator for sorting ships by fire power (descending), commission year (descending), and name (ascending)
+	private static class ComparatorByFirePowerAndCommissionYear implements Comparator<Spaceship> {
+		@Override
+		public int compare(Spaceship ship1, Spaceship ship2) {
+			int firePowerComparison = Integer.compare(ship2.getFirePower(), ship1.getFirePower());
+			if (firePowerComparison != 0) {
+				return firePowerComparison;
+			}
+			int commissionYearComparison = Integer.compare(ship2.getCommissionYear(), ship1.getCommissionYear());
+			if (commissionYearComparison != 0) {
+				return commissionYearComparison;
+			}
+			return ship1.getName().compareTo(ship2.getName());
+		}
+	}
 
 	/**
 	 * Returns a list containing string representation of all fleet ships, sorted in descending order by
@@ -15,37 +33,49 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		return fleet.stream()
+			.sorted(new ComparatorByFirePowerAndCommissionYear())
+			.map(Spaceship::toString)
+			.toList();
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		Map<String, Integer> instanceCountMap = new java.util.HashMap<>();
+		for (Spaceship ship : fleet) {
+			String className = ship.getClass().getSimpleName();
+			instanceCountMap.put(className, instanceCountMap.getOrDefault(className, 0) + 1);
+		}
+		return instanceCountMap;
 
 	}
-
 
 	/**
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
-
+		int totalCost = 0;
+		for (Spaceship ship : fleet) {
+			totalCost += ship.getAnnualMaintenanceCost();
+		}
+		return totalCost;
 	}
-
 
 	/**
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
-
+		Set<String> weaponNames = new java.util.HashSet<>();
+		for (Spaceship ship : fleet) {	
+			if (ship instanceof myAbstractBattleship battleship) {
+				for (Weapon weapon : battleship.getWeapon()) {
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 	}
 
 	/*
@@ -76,7 +106,7 @@ public class StarfleetManager {
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
+		return (float) sumOfAges / numberOfOfficers;
 	}
 
 	/*
@@ -84,9 +114,21 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> highestRankingMap = new java.util.HashMap<>();
+		for (Spaceship ship : fleet) {
+			Officer highestRankingOfficer = null;
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer officer) {
+					if (highestRankingOfficer == null || officer.getRank().compareTo(highestRankingOfficer.getRank()) > 0) {
+						highestRankingOfficer = officer;
+					}
+				}
+			}
+			if (highestRankingOfficer != null) {
+				highestRankingMap.put(highestRankingOfficer, ship);
+			}
+		}
+		return highestRankingMap;
 	}
 
 	/*
@@ -96,8 +138,19 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCountMap = new java.util.HashMap<>();
+		for (Spaceship ship : fleet) {
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer officer) {
+					OfficerRank rank = officer.getRank();
+					rankCountMap.put(rank, rankCountMap.getOrDefault(rank, 0) + 1);
+				}
+			}
+		}
+		return rankCountMap.entrySet().stream()
+			.sorted(Map.Entry.<OfficerRank, Integer>comparingByValue()
+			.thenComparing(Map.Entry.comparingByKey()))
+			.toList();
 	}
 
 }
