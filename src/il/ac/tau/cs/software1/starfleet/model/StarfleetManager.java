@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -34,10 +35,9 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		Collections.sort((List<Spaceship>) fleet, new ComparatorByFirePowerAndCommissionYear());
-		return fleet.stream()
-			.map(Spaceship::toString)
-			.toList();
+		List<Spaceship> sortedShips = new ArrayList<>(fleet);
+		Collections.sort(sortedShips, new ComparatorByFirePowerAndCommissionYear());
+		return sortedShips.stream().map(Spaceship::toString).toList();
 	}
 
 	/**
