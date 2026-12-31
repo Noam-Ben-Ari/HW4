@@ -12,22 +12,25 @@ import java.util.Set;
  */
 public class StealthCruiser extends Fighter {
 
-	private static int cloackingDeviceCount = 0;
+	private static int cloakingDeviceCount = 0;
 	private static final int CLOAKING_DEVICE_COST = 50;
+	private static final String STANDARD_WEAPON_NAME = "Laser Cannons";
+	private static final int STANDARD_WEAPON_FIRE_POWER = 10;
+	private static final int STANDARD_WEAPON_ANNUAL_MAINTENANCE_COST = 100;
 
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
-		cloackingDeviceCount++;
+		cloakingDeviceCount++;
 	}
 
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers) {
 		this(name, commissionYear, maximalSpeed, crewMembers,
-			List.of(new Weapon("Laser Cannons", 10, 100)));
+			List.of(new Weapon(STANDARD_WEAPON_NAME, STANDARD_WEAPON_FIRE_POWER, STANDARD_WEAPON_ANNUAL_MAINTENANCE_COST)));
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return CLOAKING_DEVICE_COST * cloackingDeviceCount + super.getAnnualMaintenanceCost();
+		return CLOAKING_DEVICE_COST * cloakingDeviceCount + super.getAnnualMaintenanceCost();
 	}
 }
